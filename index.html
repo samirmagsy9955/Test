@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم الجودة - شركة باعشن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #667eea;
+            --accent-color: #ff9800;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.2);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+            --border-radius: 15px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #2c5aa0, #1e3c72);
+            background-size: 400% 400%;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(-100px) rotate(90deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(0) rotate(180deg);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(100px) rotate(270deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            transform: rotateY(0deg);
+            transition: transform 0.6s ease;
+        }
+
+        .logo:hover {
+            transform: rotateY(180deg);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .products-banner {
+            margin-bottom: 30px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .products-banner img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.5s ease;
+        }
+
+        .products-banner img:hover {
+            transform: scale(1.05);
+        }
+
+        .form-section {
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease;
+        }
+
+        .form-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+            animation: fadeInRight 0.5s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+            transition: all var(--transition-speed);
+            background: var(--light-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group input:valid,
+        .form-group select:valid {
+            border-color: var(--success-color);
+        }
+
+        .question-container {
+            background: linear-gradient(135deg, var(--light-color) 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            border-right: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .question-container:hover::before {
+            transform: scaleY(1);
+        }
+
+        .question-number {
+            background: var(--gradient-primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            margin-left: 15px;
+            font-size: 1.2em;
+            box-shadow: var(--shadow-sm);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: inline-block;
+            line-height: 1.5;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .answer-option {
+            background: white;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--light-color);
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+
+        .answer-option:hover::before {
+            width: 100%;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary-color);
+            transform: translateX(-10px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .answer-option input[type="radio"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 1;
+            accent-color: var(--primary-color);
+        }
+
+        .answer-option label {
+            flex: 1;
+            cursor: pointer;
+            margin: 0;
+            font-size: 1em;
+            color: var(--dark-color);
+            font-weight: 600;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #e8f0fe 0%, #ffffff 100%);
+            box-shadow: var(--shadow-md);
+            transform: translateX(-10px);
+        }
+
+        .answer-option.selected::before {
+            width: 100%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--light-color);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(44, 90, 160, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--light-color);
+            color: var(--dark-color);
+            margin-left: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color) 0%, #20c997 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .center-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .user-type-card {
+            padding: 40px 25px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .user-type-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .user-type-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .user-type-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--light-color) 0%, #ffffff 100%);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .user-type-card.selected::before {
+            transform: translateX(0);
+        }
+
+        .user-type-icon {
+            font-size: 3.5em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-card:hover .user-type-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .user-type-title {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .user-type-desc {
+            color: var(--dark-color);
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .score-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0% 0%, var(--light-color) 0% 100%);
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            z-index: 1;
+        }
+
+        .score-circle-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0) rotate(-180deg);
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .score-number {
+            font-size: 4em;
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .score-total {
+            font-size: 1.4em;
+            opacity: 0.9;
+        }
+
+        .stars {
+            font-size: 3.5em;
+            color: #ffd700;
+            margin: 30px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .result-message {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin: 25px 0;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-description {
+            font-size: 1.2em;
+            color: var(--dark-color);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            padding: 20px;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            animation: fadeIn 1s ease 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .sending-message {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%);
+            border-radius: var(--border-radius);
+            color: #2e7d32;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border-right: 5px solid var(--success-color);
+            animation: pulse 2s infinite;
+        }
+
+        .countdown-timer {
+            font-size: 1.4em;
+            font-weight: 900;
+            color: var(--danger-color);
+            margin: 25px 0;
+            padding: 15px 30px;
+            background: #ffebee;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+            animation: pulse 1s infinite;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: var(--light-color);
+            padding: 25px;
+            text-align: center;
+            color: var(--dark-color);
+            border-top: 3px solid var(--primary-color);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            animation: progress 30s linear infinite;
+        }
+
+        @keyframes progress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 0.9em;
+            margin-top: 8px;
+            display: none;
+            font-weight: 600;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .permission-request {
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            text-align: center;
+            border-right: 5px solid #2196f3;
+            animation: slideIn 0.8s ease;
+        }
+
+        .permission-icon {
+            font-size: 2.5em;
+            color: #2196f3;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .saved-data-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .clear-storage-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .clear-storage-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .logo {
+                max-width: 150px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+            }
+
+            .score-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .score-circle::before {
+                width: 180px;
+                height: 180px;
+            }
+
+            .score-number {
+                font-size: 3em;
+            }
+
+            .user-type-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="لوجو.png" alt="شركة باعشن" class="logo">
+            </div>
+            <h1><i class="fas fa-clipboard-check"></i> نظام تقييم الجودة المتقدم</h1>
+            <p>شركة أحمد محمد صالح باعشن وشركاه - جودة متفوقة منذ 1965</p>
+        </div>
+
+        <div class="content">
+            <!-- Products Banner -->
+            <div class="products-banner">
+                <img src="شاى.jpeg" alt="منتجات شاي ربيع">
+            </div>
+
+            <!-- User Type Selection -->
+            <div id="userTypeSection" class="form-section active">
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; font-size: 2em; text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+                    <i class="fas fa-users"></i> اختر نوع التقييم
+                </h2>
+                
+                <div class="user-type-selector">
+                    <div class="user-type-card" onclick="selectUserType('engineer')" id="engineerCard">
+                        <div class="user-type-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="user-type-title">مهندس الجودة</div>
+                        <div class="user-type-desc">تقييم المعرفة بأنظمة الجودة المتقدمة وسلامة الغذاء وفق معايير ISO و HACCP</div>
+                    </div>
+                    
+                    <div class="user-type-card" onclick="selectUserType('worker')" id="workerCard">
+                        <div class="user-type-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="user-type-title">عامل الإنتاج</div>
+                        <div class="user-type-desc">تقييم الالتزام بتعليمات دخول صالة الإنتاج وممارسات السلامة الغذائية</div>
+                    </div>
+                </div>
+
+                <div id="savedDataIndicator" class="saved-data-badge" style="display: none;">
+                    <i class="fas fa-save"></i> بيانات مخزنة
+                </div>
+
+                <div class="center-button">
+                    <button class="btn btn-primary" onclick="proceedToUserInfo()" id="proceedBtn" disabled>
+                        <i class="fas fa-arrow-left"></i> المتابعة إلى المعلومات
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Information Section -->
+
+             <div id="userInfoSection" class="form-section">
+              <!--    <button class="clear-storage-btn" onclick="clearLocalStorage()">
+                    <i class="fas fa-trash-alt"></i> مسح البيانات المخزنة
+                </button> -->
+                
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; font-size: 2em;">
+                    <i class="fas fa-user-circle"></i> المعلومات الشخصية
+                </h2>
+                
+                <div class="form-group">
+                    <label for="userName"><i class="fas fa-user"></i> الاسم الكامل *</label>
+                    <input type="text" id="userName" placeholder="أدخل الاسم الكامل" required>
+                    <div class="error-message" id="nameError">الرجاء إدخال الاسم</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني *</label>
+                    <input type="email" id="userEmail" placeholder="example@domain.com" required>
+                    <div class="error-message" id="emailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userPhone"><i class="fas fa-phone"></i> رقم الهاتف *</label>
+                    <input type="tel" id="userPhone" placeholder="01XXXXXXXXX" required>
+                    <div class="error-message" id="phoneError">الرجاء إدخال رقم هاتف صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userDepartment"><i class="fas fa-building"></i> القسم / الإدارة *</label>
+                    <input type="text" id="userDepartment" placeholder="القسم أو الإدارة التابع لها" required>
+                    <div class="error-message" id="deptError">الرجاء إدخال القسم</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userPosition"><i class="fas fa-briefcase"></i> المسمى الوظيفي *</label>
+                    <select id="userPosition" required>
+                        <option value="">اختر المسمى الوظيفي</option>
+                        <option value="مهندس جودة" id="engineerOption">مهندس جودة</option>
+                        <option value="مهندس جودة أول" id="engineerOption2">مهندس جودة أول</option>
+                        <option value="مشرف جودة" id="engineerOption3">مشرف جودة</option>
+                        <option value="مدير جودة" id="engineerOption4">مدير جودة</option>
+                        <option value="عامل إنتاج" id="workerOption">عامل إنتاج</option>
+                        <option value="مشغل آلات" id="workerOption2">مشغل آلات</option>
+                        <option value="فني إنتاج" id="workerOption3">فني إنتاج</option>
+                        <option value="مشرف إنتاج" id="workerOption4">مشرف إنتاج</option>
+                        <option value="أخرى" id="otherOption">أخرى</option>
+                    </select>
+                    <div class="error-message" id="positionError">الرجاء اختيار المسمى الوظيفي</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userExperience"><i class="fas fa-calendar-alt"></i> سنوات الخبرة</label>
+                    <input type="number" id="userExperience" placeholder="عدد سنوات الخبرة" min="0" max="50">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="backToUserType()">
+                        <i class="fas fa-arrow-right"></i> رجوع
+                    </button>
+                    <button class="btn btn-primary" onclick="startQuiz()">
+                        <i class="fas fa-play-circle"></i> بدء الاختبار
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="quizSection" class="form-section">
+                <div class="progress-text" id="progressText">السؤال 1 من 10</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 10%"></div>
+                </div>
+
+                <div id="questionContainer"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" style="display: none;">
+                        <i class="fas fa-arrow-right"></i> السؤال السابق
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                        <i class="fas fa-arrow-left"></i> السؤال التالي
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="form-section">
+                <div class="results-container">
+                    <h2 style="color: var(--primary-color); font-size: 2.2em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+                        <i class="fas fa-trophy"></i> نتيجة التقييم
+                    </h2>
+                    
+                    <div class="permission-request" id="permissionRequest" style="display: none;">
+                        <div class="permission-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>طلب إذن الوصول إلى WhatsApp</h3>
+                        <p>لإرسال النتائج تلقائيًا، يرجى منح الإذن للوصول إلى WhatsApp عند ظهور نافذة التأكيد.</p>
+                        <p>سيتم الإرسال التلقائي خلال 5 ثواني إذا لم تقم بالإلغاء.</p>
+                    </div>
+                    
+                    <div class="score-circle">
+                        <div class="score-circle-content">
+                            <div class="score-number" id="scoreNumber">0</div>
+                            <div class="score-total">من 10</div>
+                        </div>
+                    </div>
+
+                    <div class="stars" id="starsDisplay"></div>
+                    
+                    <div class="result-message" id="resultMessage"></div>
+                    
+                    <div class="result-description" id="resultDescription"></div>
+
+                    <div class="countdown-timer" id="countdownTimer" style="display: none;">
+                        الإرسال التلقائي خلال: <span id="countdown">5</span> ثانية
+                    </div>
+
+                    <div class="sending-message" id="sendingMessage" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>جاري إرسال النتائج عبر WhatsApp...</span>
+                    </div>
+
+                    <div class="button-group" style="justify-content: center; margin-top: 40px;">
+                        <button class="btn btn-success" id="sendResultsBtn" onclick="sendResultsViaWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> إرسال النتائج عبر WhatsApp
+                        </button>
+                        <button class="btn btn-primary" onclick="restartQuiz()">
+                            <i class="fas fa-redo"></i> إعادة الاختبار
+                        </button>
+                        <button class="btn btn-secondary" onclick="saveResults()">
+                            <i class="fas fa-save"></i> حفظ النتيجة
+                        </button>
+                    </div>
+
+                    <div id="previousResults" style="margin-top: 40px; display: none;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">
+                            <i class="fas fa-history"></i> نتائج سابقة
+                        </h3>
+                        <div id="resultsList" style="background: var(--light-color); padding: 20px; border-radius: var(--border-radius);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>شركة أحمد محمد صالح باعشن وشركاه</strong></p>
+            <p>نظام تقييم الجودة المتقدم - شاي ربيع</p>
+            <p>الجودة مسؤولية كل فرد في المنظمة</p>
+            <p style="margin-top: 10px; color: #999; font-size: 0.9em;">©Made by Eng.SAMIR MAGDY</p>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data for Engineers
+        const engineerQuizData = [
+            {
+                question: "ما هو الـ HACCP؟ وما أهميته؟",
+                options: [
+                    "نظام لإدارة الموارد البشرية",
+                    "نظام تحليل المخاطر ونقاط التحكم الحرجة لضمان سلامة الغذاء",
+                    "نظام لإدارة المخزون",
+                    "نظام لمراقبة الجودة الشاملة"
+                ],
+                correctAnswer: 1,
+                explanation: "HACCP هو نظام وقائي يركز على منع المخاطر بدلاً من فحص المنتج النهائي فقط."
+            },
+            {
+                question: "ما الفرق بين CCP و CP؟",
+                options: [
+                    "لا يوجد فرق بينهما",
+                    "CCP نقطة تحكم حرجة قد تؤدي لخطر مباشر، CP نقطة تحكم عامة للجودة",
+                    "CCP للجودة فقط، CP للسلامة",
+                    "CCP أقل أهمية من CP"
+                ],
+                correctAnswer: 1,
+                explanation: "CCP تركز على السلامة بينما CP تركز على الجودة."
+            },
+            {
+                question: "ما أهم الملوثات البيولوجية في الأغذية؟",
+                options: [
+                    "المعادن الثقيلة والمواد الكيميائية",
+                    "الزجاج والبلاستيك",
+                    "البكتيريا مثل Salmonella و E.coli والفيروسات والفطريات",
+                    "الغبار والأتربة فقط"
+                ],
+                correctAnswer: 2,
+                explanation: "الملوثات البيولوجية هي الأكثر خطورة على الصحة العامة."
+            },
+            {
+                question: "ما هو معدل الحرارة المناسب لحفظ الأطعمة الباردة؟",
+                options: [
+                    "من -5 إلى 0 درجة مئوية",
+                    "من 0 إلى 5 درجات مئوية",
+                    "من 5 إلى 10 درجات مئوية",
+                    "من 10 إلى 15 درجة مئوية"
+                ],
+                correctAnswer: 1,
+                explanation: "درجة حرارة 0-5°C تبطئ نمو معظم البكتيريا المسببة للأمراض."
+            },
+            {
+                question: "ما معنى Cross Contamination (التلوث المتبادل)؟",
+                options: [
+                    "تلوث الغذاء بالمواد الكيميائية",
+                    "انتقال الملوثات من مادة ملوثة إلى أخرى سليمة",
+                    "تلوث الهواء في منطقة الإنتاج",
+                    "تلوث الماء المستخدم في التصنيع"
+                ],
+                correctAnswer: 1,
+                explanation: "يحدث التلوث المتبادل عند انتقال الميكروبات من سطح أو مادة إلى أخرى."
+            },
+            {
+                question: "ما الفرق بين Cleaning و Sanitizing؟",
+                options: [
+                    "لا يوجد فرق بينهما",
+                    "Cleaning للأرضيات فقط و Sanitizing للأسطح",
+                    "Cleaning إزالة الأوساخ و Sanitizing تقليل الميكروبات",
+                    "Cleaning أهم من Sanitizing"
+                ],
+                correctAnswer: 2,
+                explanation: "التنظيف يزيل الأوساخ المرئية بينما التعقيم يقتل الميكروبات."
+            },
+            {
+                question: "ما هي المواصفة ISO 22000؟",
+                options: [
+                    "مواصفة لإدارة البيئة",
+                    "مواصفة دولية لنظام إدارة سلامة الغذاء تدمج HACCP",
+                    "مواصفة لإدارة الجودة الشاملة",
+                    "مواصفة لإدارة الصحة والسلامة المهنية"
+                ],
+                correctAnswer: 1,
+                explanation: "ISO 22000 تجمع بين عناصر HACCP ومبادئ ISO 9001."
+            },
+            {
+                question: "كيف يتم التحقق من صلاحية جهاز الميزان في قسم الجودة؟",
+                options: [
+                    "بالنظر إليه فقط",
+                    "من خلال معايرة دورية باستخدام أوزان معيارية",
+                    "باستخدامه مرة واحدة يومياً",
+                    "لا يحتاج للتحقق"
+                ],
+                correctAnswer: 1,
+                explanation: "المعايرة الدورية تضمن دقة القياسات وموثوقية النتائج."
+            },
+            {
+                question: "ما هي أهم ممارسات الصحة الشخصية للعاملين (Personal Hygiene)؟",
+                options: [
+                    "ارتداء الزي الرسمي فقط",
+                    "غسل الأيدي بانتظام، ارتداء زي العمل، تغطية الشعر، تقليم الأظافر",
+                    "تغطية الرأس فقط",
+                    "غسل الأيدي مرة واحدة في اليوم"
+                ],
+                correctAnswer: 1,
+                explanation: "الصحة الشخصية هي خط الدفاع الأول ضد تلوث الغذاء."
+            },
+            {
+                question: "ما أهم أسباب فساد الأغذية؟",
+                options: [
+                    "اللون والطعم فقط",
+                    "النمو الميكروبي، الأكسدة، سوء التخزين، درجات الحرارة الخطرة (5-60°C)",
+                    "العبوات فقط",
+                    "وقت التصنيع فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "منطقة الخطر الحراري (5-60°C) هي النطاق المثالي لنمو البكتيريا."
+            }
+        ];
+
+        // Quiz Data for Workers
+        const workerQuizData = [
+            {
+                question: "ما هو أول إجراء يجب القيام به قبل دخول صالة الإنتاج؟",
+                options: [
+                    "الذهاب مباشرة إلى مكان العمل",
+                    "إجراء الفحص الصحي والتأكد من عدم وجود أمراض معدية أو جروح مكشوفة",
+                    "تسجيل الحضور فقط",
+                    "شرب الماء قبل البدء"
+                ],
+                correctAnswer: 1,
+                explanation: "الفحص الصحي اليومي يمنع نقل الأمراض إلى المنتج الغذائي."
+            },
+            {
+                question: "ما الذي يجب إبلاغ المشرف به قبل الدخول إلى صالة الإنتاج؟",
+                options: [
+                    "أي تعب، حمى، قيء، إسهال، أو عدوى جلدية",
+                    "الرغبة في الحصول على إجازة",
+                    "مشاكل النقل الشخصية",
+                    "طلبات زيادة الراتب"
+                ],
+                correctAnswer: 0,
+                explanation: "الأعراض المرضية قد تشير إلى أمراض معدية تهدد سلامة الغذاء."
+            },
+            {
+                question: "ما هي متطلبات الأظافر قبل دخول صالة الإنتاج؟",
+                options: [
+                    "يجب أن تكون قصيرة وبدون طلاء أو مواد اصطناعية",
+                    "يمكن أن تكون طويلة إذا كانت نظيفة",
+                    "يجب أن تكون مطلية بلون فاتح فقط",
+                    "لا توجد متطلبات خاصة للأظافر"
+                ],
+                correctAnswer: 0,
+                explanation: "الأظافر الطويلة أو المطلية قد تحمل ميكروبات أو تتساقط في المنتج."
+            },
+            {
+                question: "ما هي الملابس والواقيات المطلوبة لدخول صالة الإنتاج؟",
+                options: [
+                    "الملابس الشخصية العادية",
+                    "زي العمل النظيف، غطاء رأس كامل، كمامة إذا لزم الأمر، قفازات، حذاء مخصص",
+                    "الزي الرسمي فقط",
+                    "أي ملابس بيضاء نظيفة"
+                ],
+                correctAnswer: 1,
+                explanation: "معدات الحماية الشخصية تحمي المنتج من التلوث والعامل من المخاطر."
+            },
+            {
+                question: "ما الذي يُمنع تمامًا ارتداؤه داخل صالة الإنتاج؟",
+                options: [
+                    "الإكسسوارات (خواتم، سلاسل، ساعات، حلق)",
+                    "النظارات الطبية",
+                    "الساعة الرقمية البلاستيكية",
+                    "الأحذية الرياضية البيضاء"
+                ],
+                correctAnswer: 0,
+                explanation: "الإكسسوارات قد تسقط في المنتج أو تحمل ميكروبات."
+            },
+            {
+                question: "ما هي السلوكيات الممنوعة داخل صالة الإنتاج؟",
+                options: [
+                    "الأكل أو الشرب أو التدخين",
+                    "التحدث مع الزملاء",
+                    "الاستماع للموسيقى من سماعات صغيرة",
+                    "جميع ما سبق"
+                ],
+                correctAnswer: 0,
+                explanation: "الأكل والشرب والتدخين قد يسبب تلوثاً للغذاء."
+            },
+            {
+                question: "ماذا يجب فعله في حال سقوط أي منتج أو أداة على الأرض؟",
+                options: [
+                    "إعادتها فورًا لخط الإنتاج",
+                    "التجاهل والمتابعة في العمل",
+                    "إبلاغ مشرف الجودة مباشرة وعدم إعادتها لخط الإنتاج",
+                    "التقاطها وغسلها بالماء فقط"
+                ],
+                correctAnswer: 2,
+                explanation: "المنتج الساقط على الأرض يعتبر ملوثاً ولا يمكن إعادته للإنتاج."
+            },
+            {
+                question: "ما الإجراء الصحيح عند العطس أو السعال داخل صالة الإنتاج؟",
+                options: [
+                    "العطس في اتجاه المنتج مباشرة",
+                    "تجنب مواجهة المنتج، تغيير القفازات وغسل اليدين فورًا",
+                    "العطس في الكمامة فقط",
+                    "الخروج من الصالة فورًا"
+                ],
+                correctAnswer: 1,
+                explanation: "العطس والسعال ينشران القطرات الملوثة التي قد تصل للمنتج."
+            },
+            {
+                question: "ماذا يجب على العامل بعد الانتهاء من العمل؟",
+                options: [
+                    "مغادرة الصالة مباشرة",
+                    "خلع معدات الحماية ووضعها في الأماكن المخصصة، ثم غسل اليدين",
+                    "ترك المعدات على مكان العمل",
+                    "التوجه مباشرة إلى غرفة الاستراحة"
+                ],
+                correctAnswer: 1,
+                explanation: "التنظيف بعد العمل يمنع انتقال الملوثات خارج منطقة الإنتاج."
+            },
+            {
+                question: "ما هي التعليمات الخاصة بالزوار داخل صالة الإنتاج؟",
+                options: [
+                    "الدخول بحرية دون قيود",
+                    "التجول بحرية داخل الصالة",
+                    "التسجيل في سجل الزوار، ارتداء كامل معدات الحماية، وعدم لمس أي معدات أو منتج",
+                    "الدخول بدون معدات حماية"
+                ],
+                correctAnswer: 2,
+                explanation: "الزوار غير المدربين يشكلون خطر تلوث محتمل للمنتج."
+            }
+        ];
+
+        // Application State
+        let userType = '';
+        let userData = {};
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+        let quizData = [];
+        let countdownInterval = null;
+        let countdownSeconds = 5;
+        let previousResults = [];
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSavedData();
+            loadPreviousResults();
+        });
+
+        // Check for saved user data
+        function checkSavedData() {
+            const savedUserData = localStorage.getItem('qualityAssessmentUserData');
+            const savedUserType = localStorage.getItem('qualityAssessmentUserType');
+            
+            if (savedUserData && savedUserType) {
+                try {
+                    userData = JSON.parse(savedUserData);
+                    userType = savedUserType;
+                    
+                    // Show saved data indicator
+                    document.getElementById('savedDataIndicator').style.display = 'flex';
+                    
+                    // Update UI based on saved data
+                    updateUserTypeUI();
+                    
+                    // Auto-fill user info form
+                    fillUserInfoForm();
+                    
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+        }
+
+        // Update user type UI based on saved data
+        function updateUserTypeUI() {
+            if (userType === 'engineer') {
+                document.getElementById('engineerCard').classList.add('selected');
+                document.getElementById('proceedBtn').innerHTML = '<i class="fas fa-arrow-left"></i> المتابعة كـ مهندس جودة';
+                document.getElementById('proceedBtn').disabled = false;
+            } else if (userType === 'worker') {
+                document.getElementById('workerCard').classList.add('selected');
+                document.getElementById('proceedBtn').innerHTML = '<i class="fas fa-arrow-left"></i> المتابعة كـ عامل إنتاج';
+                document.getElementById('proceedBtn').disabled = false;
+            }
+        }
+
+        // Fill user info form with saved data
+        function fillUserInfoForm() {
+            if (userData.name) document.getElementById('userName').value = userData.name;
+            if (userData.email) document.getElementById('userEmail').value = userData.email;
+            if (userData.phone) document.getElementById('userPhone').value = userData.phone;
+            if (userData.department) document.getElementById('userDepartment').value = userData.department;
+            if (userData.position) document.getElementById('userPosition').value = userData.position;
+            if (userData.experience) document.getElementById('userExperience').value = userData.experience;
+        }
+
+        // Load previous results from localStorage
+        function loadPreviousResults() {
+            const savedResults = localStorage.getItem('qualityAssessmentResults');
+            if (savedResults) {
+                try {
+                    previousResults = JSON.parse(savedResults);
+                    if (previousResults.length > 0) {
+                        displayPreviousResults();
+                    }
+                } catch (e) {
+                    console.error('Error loading previous results:', e);
+                }
+            }
+        }
+
+        // Display previous results
+        function displayPreviousResults() {
+            const container = document.getElementById('resultsList');
+            const previousResultsDiv = document.getElementById('previousResults');
+            
+            if (previousResults.length === 0) {
+                previousResultsDiv.style.display = 'none';
+                return;
+            }
+            
+            let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">';
+            
+            previousResults.slice(0, 5).forEach((result, index) => {
+                const percentage = (result.score / 10) * 100;
+                let starRating = '';
+                
+                if (percentage >= 90) starRating = '⭐⭐⭐⭐⭐';
+                else if (percentage >= 70) starRating = '⭐⭐⭐⭐';
+                else if (percentage >= 50) starRating = '⭐⭐⭐';
+                else if (percentage >= 30) starRating = '⭐⭐';
+                else starRating = '⭐';
+                
+                html += `
+                    <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong style="color: var(--primary-color);">${result.testType === 'engineer' ? 'مهندس' : 'عامل'}</strong>
+                            <span style="font-size: 0.9em; color: #666;">${result.date}</span>
+                        </div>
+                        <div style="font-size: 1.5em; font-weight: bold; color: var(--primary-color);">
+                            ${result.score}/10
+                        </div>
+                        <div style="margin: 10px 0; color: #ffd700; font-size: 1.2em;">
+                            ${starRating}
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">
+                            ${result.name}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+            previousResultsDiv.style.display = 'block';
+        }
+
+        // Save current results
+        function saveResults() {
+            const result = {
+                name: userData.name,
+                testType: userType,
+                score: score,
+                date: new Date().toLocaleDateString('ar-SA'),
+                timestamp: new Date().getTime()
+            };
+            
+            // Add to previous results
+            previousResults.unshift(result);
+            
+            // Keep only last 10 results
+            if (previousResults.length > 10) {
+                previousResults = previousResults.slice(0, 10);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('qualityAssessmentResults', JSON.stringify(previousResults));
+            
+            // Update display
+            displayPreviousResults();
+            
+            // Show confirmation
+            alert('تم حفظ النتيجة بنجاح في سجلك الشخصي!');
+        }
+
+        // Select User Type
+        function selectUserType(type) {
+            userType = type;
+            
+            // Update UI
+            document.getElementById('engineerCard').classList.remove('selected');
+            document.getElementById('workerCard').classList.remove('selected');
+            
+            if (type === 'engineer') {
+                document.getElementById('engineerCard').classList.add('selected');
+                document.getElementById('proceedBtn').innerHTML = '<i class="fas fa-arrow-left"></i> المتابعة كـ مهندس جودة';
+            } else {
+                document.getElementById('workerCard').classList.add('selected');
+                document.getElementById('proceedBtn').innerHTML = '<i class="fas fa-arrow-left"></i> المتابعة كـ عامل إنتاج';
+            }
+            
+            document.getElementById('proceedBtn').disabled = false;
+            
+            // Save user type preference
+            localStorage.setItem('qualityAssessmentUserType', userType);
+        }
+
+        // Proceed to User Info
+        function proceedToUserInfo() {
+            if (!userType) return;
+            
+            document.getElementById('userTypeSection').classList.remove('active');
+            document.getElementById('userInfoSection').classList.add('active');
+            
+            // Update position options based on user type
+            if (userType === 'engineer') {
+                document.getElementById('engineerOption').style.display = 'block';
+                document.getElementById('engineerOption2').style.display = 'block';
+                document.getElementById('engineerOption3').style.display = 'block';
+                document.getElementById('engineerOption4').style.display = 'block';
+                document.getElementById('workerOption').style.display = 'none';
+                document.getElementById('workerOption2').style.display = 'none';
+                document.getElementById('workerOption3').style.display = 'none';
+                document.getElementById('workerOption4').style.display = 'none';
+                document.getElementById('otherOption').style.display = 'block';
+                
+                // Set default value for engineers
+                if (!userData.position) {
+                    document.getElementById('userPosition').value = 'مهندس جودة';
+                }
+            } else {
+                document.getElementById('engineerOption').style.display = 'none';
+                document.getElementById('engineerOption2').style.display = 'none';
+                document.getElementById('engineerOption3').style.display = 'none';
+                document.getElementById('engineerOption4').style.display = 'none';
+                document.getElementById('workerOption').style.display = 'block';
+                document.getElementById('workerOption2').style.display = 'block';
+                document.getElementById('workerOption3').style.display = 'block';
+                document.getElementById('workerOption4').style.display = 'block';
+                document.getElementById('otherOption').style.display = 'block';
+                
+                // Set default value for workers
+                if (!userData.position) {
+                    document.getElementById('userPosition').value = 'عامل إنتاج';
+                }
+            }
+        }
+
+        // Back to User Type Selection
+        function backToUserType() {
+            document.getElementById('userInfoSection').classList.remove('active');
+            document.getElementById('userTypeSection').classList.add('active');
+        }
+
+        // Validate User Information
+        function validateUserInfo() {
+            let isValid = true;
+            
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+            const department = document.getElementById('userDepartment').value.trim();
+            const position = document.getElementById('userPosition').value;
+            const experience = document.getElementById('userExperience').value;
+
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+            if (!name) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            const phoneRegex = /^01[0-9]{9}$/;
+            if (!phone || !phoneRegex.test(phone)) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!department) {
+                document.getElementById('deptError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!position) {
+                document.getElementById('positionError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                userData = {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    department: department,
+                    position: position,
+                    experience: experience || 'غير محدد',
+                    userType: userType,
+                    lastUpdated: new Date().toISOString()
+                };
+                
+                // Save user data to localStorage
+                localStorage.setItem('qualityAssessmentUserData', JSON.stringify(userData));
+            }
+
+            return isValid;
+        }
+
+        // Clear localStorage
+        function clearLocalStorage() {
+            if (confirm('هل تريد فعلاً حذف جميع البيانات المخزنة؟')) {
+                localStorage.removeItem('qualityAssessmentUserData');
+                localStorage.removeItem('qualityAssessmentUserType');
+                localStorage.removeItem('qualityAssessmentResults');
+                
+                // Reset state
+                userData = {};
+                userType = '';
+                previousResults = [];
+                
+                // Reset UI
+                document.getElementById('savedDataIndicator').style.display = 'none';
+                document.getElementById('previousResults').style.display = 'none';
+                
+                // Clear form
+                document.getElementById('userName').value = '';
+                document.getElementById('userEmail').value = '';
+                document.getElementById('userPhone').value = '';
+                document.getElementById('userDepartment').value = '';
+                document.getElementById('userPosition').value = '';
+                document.getElementById('userExperience').value = '';
+                
+                alert('تم حذف جميع البيانات المخزنة بنجاح!');
+            }
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            if (!validateUserInfo()) {
+                return;
+            }
+
+            // Set quiz data based on user type
+            if (userType === 'engineer') {
+                quizData = engineerQuizData;
+            } else {
+                quizData = workerQuizData;
+            }
+
+            document.getElementById('userInfoSection').classList.remove('active');
+            document.getElementById('quizSection').classList.add('active');
+            
+            currentQuestion = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            score = 0;
+            
+            displayQuestion();
+        }
+
+        // Display Question
+        function displayQuestion() {
+            const question = quizData[currentQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            let html = `
+                <div class="question-container">
+                    <div>
+                        <span class="question-number">${currentQuestion + 1}</span>
+                        <span class="question-text">${question.question}</span>
+                    </div>
+                    <div class="answer-options">
+            `;
+
+            question.options.forEach((option, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                html += `
+                    <div class="answer-option ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${index})">
+                        <input type="radio" name="answer" id="option${index}" value="${index}" ${isSelected ? 'checked' : ''}>
+                        <label for="option${index}">${option}</label>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+
+            // Update progress
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `السؤال ${currentQuestion + 1} من ${quizData.length}`;
+
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'inline-flex' : 'none';
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = '<i class="fas fa-check-circle"></i> إنهاء الاختبار والحصول على النتيجة';
+            } else {
+                nextBtn.innerHTML = '<i class="fas fa-arrow-left"></i> السؤال التالي';
+            }
+        }
+
+        // Select Answer
+        function selectAnswer(index) {
+            userAnswers[currentQuestion] = index;
+            displayQuestion();
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                // Animate the question container to indicate error
+                const questionContainer = document.querySelector('.question-container');
+                questionContainer.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    questionContainer.style.animation = '';
+                }, 500);
+                
+                alert('الرجاء اختيار إجابة قبل الانتقال للسؤال التالي');
+                return;
+            }
+
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                calculateScore();
+                showResults();
+            }
+        }
+
+        // Previous Question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        // Calculate Score
+        function calculateScore() {
+            score = 0;
+            for (let i = 0; i < quizData.length; i++) {
+                if (userAnswers[i] === quizData[i].correctAnswer) {
+                    score++;
+                }
+            }
+        }
+
+        // Show Results
+        function showResults() {
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.add('active');
+
+            // Show permission request
+            document.getElementById('permissionRequest').style.display = 'block';
+
+            // Animate score circle with conic gradient
+            const percentage = (score / quizData.length) * 100;
+            const scoreCircle = document.querySelector('.score-circle');
+            scoreCircle.style.background = `conic-gradient(var(--primary-color) 0% ${percentage}%, var(--light-color) ${percentage}% 100%)`;
+
+            // Animate score number
+            let currentScore = 0;
+            const scoreElement = document.getElementById('scoreNumber');
+            const interval = setInterval(() => {
+                if (currentScore <= score) {
+                    scoreElement.textContent = currentScore;
+                    currentScore++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 50);
+
+            // Display stars
+            let stars = '';
+            let starCount = 0;
+            
+            if (percentage >= 90) starCount = 5;
+            else if (percentage >= 70) starCount = 4;
+            else if (percentage >= 50) starCount = 3;
+            else if (percentage >= 30) starCount = 2;
+            else starCount = 1;
+
+            for (let i = 0; i < 5; i++) {
+                stars += i < starCount ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            document.getElementById('starsDisplay').innerHTML = stars;
+
+            // Display message based on user type and score
+            let message = '';
+            let description = '';
+            
+            if (userType === 'engineer') {
+                if (percentage >= 90) {
+                    message = 'ممتاز! أداء استثنائي 🏆';
+                    description = 'تهانينا! لديك معرفة شاملة وعميقة بأنظمة الجودة وسلامة الغذاء. أنت مهندس جودة محترف بامتياز وقادر على قيادة فرق الجودة بكفاءة عالية.';
+                } else if (percentage >= 70) {
+                    message = 'جيد جداً! أداء قوي 👏';
+                    description = 'لديك فهم ممتاز لمبادئ الجودة وسلامة الغذاء. يمكنك تطوير مهاراتك أكثر بالاطلاع على أحدث معايير ISO 22000 وتطبيقات HACCP المتقدمة.';
+                } else if (percentage >= 50) {
+                    message = 'جيد! مستوى مقبول 💪';
+                    description = 'لديك أساسيات جيدة في أنظمة الجودة. ننصحك بالمزيد من التدريب على تطبيقات HACCP العملية وقراءة حالات دراسية لتحسين أدائك.';
+                } else {
+                    message = 'يحتاج لتحسين 📚';
+                    description = 'ننصحك بأخذ دورات تدريبية متخصصة في أنظمة إدارة الجودة وسلامة الغذاء، والاطلاع على دليل الجودة في شركتك بشكل أعمق.';
+                }
+            } else {
+                if (percentage >= 90) {
+                    message = 'ممتاز! عامل محترف 🏅';
+                    description = 'تهانينا! لديك التزام تام بتعليمات السلامة والإنتاج. أنت قدوة لزملائك في الالتزام بالمعايير وتطبيق أفضل ممارسات التصنيع الغذائي.';
+                } else if (percentage >= 70) {
+                    message = 'جيد جداً! معرفة ممتازة 👍';
+                    description = 'لديك فهم ممتاز لتعليمات الإنتاج والسلامة. استمر في تطبيق هذه المعرفة عملياً وشاركها مع زملائك الجدد لرفع مستوى الفريق.';
+                } else if (percentage >= 50) {
+                    message = 'جيد! مستوى مقبول 💼';
+                    description = 'لديك المعرفة الأساسية بتعليمات الإنتاج. ركز أكثر على تطبيق تعليمات السلامة الشخصية والالتزام بخطوات العمل القياسية.';
+                } else {
+                    message = 'يحتاج لتحسين 📋';
+                    description = 'يجب عليك مراجعة تعليمات دخول صالة الإنتاج مع مشرفك والالتزام بها بدقة لضمان سلامة المنتج وصحتك الشخصية.';
+                }
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultDescription').textContent = description;
+
+            // Start countdown for auto send
+            startAutoSendCountdown();
+        }
+
+        // Start auto send countdown
+        function startAutoSendCountdown() {
+            countdownSeconds = 5;
+            document.getElementById('countdownTimer').style.display = 'block';
+            document.getElementById('countdown').textContent = countdownSeconds;
+            
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                document.getElementById('countdown').textContent = countdownSeconds;
+                
+                if (countdownSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownTimer').style.display = 'none';
+                    sendResultsViaWhatsApp();
+                }
+            }, 1000);
+        }
+
+        // Send Results via WhatsApp
+        function sendResultsViaWhatsApp() {
+            // Clear the countdown
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdownTimer').style.display = 'none';
+            }
+            
+            // Show sending message
+            document.getElementById('sendingMessage').style.display = 'flex';
+            document.getElementById('sendResultsBtn').disabled = true;
+
+            const percentage = (score / quizData.length) * 100;
+            let starRating = '';
+            
+            if (percentage >= 90) starRating = '⭐⭐⭐⭐⭐ (5/5)';
+            else if (percentage >= 70) starRating = '⭐⭐⭐⭐☆ (4/5)';
+            else if (percentage >= 50) starRating = '⭐⭐⭐☆☆ (3/5)';
+            else if (percentage >= 30) starRating = '⭐⭐☆☆☆ (2/5)';
+            else starRating = '⭐☆☆☆☆ (1/5)';
+
+            let level = '';
+            if (percentage >= 90) level = 'ممتاز';
+            else if (percentage >= 70) level = 'جيد جداً';
+            else if (percentage >= 50) level = 'جيد';
+            else level = 'يحتاج لتحسين';
+
+            // Prepare answers details
+            let answersDetails = '\n\n📝 *تفاصيل الإجابات:*\n';
+            for (let i = 0; i < quizData.length; i++) {
+                const question = quizData[i];
+                const userAnswer = userAnswers[i];
+                const isCorrect = userAnswer === question.correctAnswer;
+                
+                answersDetails += `\n${i + 1}. ${question.question}\n`;
+                answersDetails += `   ${isCorrect ? '✅' : '❌'} إجابة المتقدم: ${question.options[userAnswer]}\n`;
+                if (!isCorrect) {
+                    answersDetails += `   ✅ الإجابة الصحيحة: ${question.options[question.correctAnswer]}\n`;
+                    answersDetails += `   📖 التفسير: ${question.explanation}\n`;
+                }
+            }
+
+            const testType = userType === 'engineer' ? 'مهندس الجودة' : 'عامل الإنتاج';
+            const experience = userData.experience || 'غير محدد';
+            
+            const message = `
+🏆 *نتيجة اختبار تقييم ${testType}*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👤 *معلومات المتقدم:*
+• الاسم: ${userData.name}
+• البريد الإلكتروني: ${userData.email}
+• رقم الهاتف: ${userData.phone}
+• القسم: ${userData.department}
+• المسمى الوظيفي: ${userData.position}
+• سنوات الخبرة: ${experience}
+• نوع التقييم: ${testType}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 *نتيجة الاختبار:*
+• الدرجة: ${score} من ${quizData.length}
+• النسبة المئوية: ${percentage.toFixed(1)}%
+• التقييم بالنجوم: ${starRating}
+• المستوى: ${level}
+• التاريخ: ${new Date().toLocaleDateString('ar-SA')}
+• الوقت: ${new Date().toLocaleTimeString('ar-SA')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${answersDetails}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏢 *شركة أحمد محمد صالح باعشن وشركاه*
+📞 الهاتف: 00966112666666
+📍 العنوان: الرياض، المملكة العربية السعودية
+🌐 الموقع: www.bashen.com.sa
+
+#جودة_ربيع #باعشن #تقييم_الجودة
+            `;
+
+            const phoneNumber = '201129724884';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Try to open WhatsApp with user permission
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+                
+                setTimeout(() => {
+                    document.getElementById('sendingMessage').innerHTML = '<i class="fas fa-check-circle" style="color: var(--success-color); font-size: 1.5em;"></i> <span>تم فتح WhatsApp! الرجاء إرسال الرسالة.</span>';
+                    document.getElementById('sendResultsBtn').disabled = false;
+                }, 2000);
+            }, 1000);
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            // Clear any intervals
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            // Reset quiz state
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            
+            // Go back to user type selection
+            document.getElementById('resultsSection').classList.remove('active');
+            document.getElementById('userTypeSection').classList.add('active');
+        }
+    </script>
+</body>
+</html>
